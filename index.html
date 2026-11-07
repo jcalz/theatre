@@ -13,6 +13,7 @@
     --bg-elevated:#1f1a14;
     --gold:#c8a24e;
     --sage:#7f9e8a;
+    --pink:#f3a0a0;
     --text:#f3ead8;
     --muted:#9c8f78;
     --rule:#3a2f24;
@@ -79,6 +80,7 @@
   .dot{
     width:8px; height:8px; border-radius:50%;
   }
+  .dot.mpr{ background:var(--pink); }
   .dot.cvtg{ background:var(--gold); }
   .dot.ecct{ background:var(--sage); }
 
@@ -123,6 +125,7 @@
   }
   .company-bar.cvtg{ background:var(--gold); }
   .company-bar.ecct{ background:var(--sage); }
+  .company-bar.mpr{ background:var(--pink); }
 
   .show-info{
     flex:1;
@@ -138,6 +141,7 @@
   }
   .company-tag.cvtg{ color:var(--gold); }
   .company-tag.ecct{ color:var(--sage); }
+  .company-tag.mpr{ color:var(--pink); }
 
   .show-title{
     font-family:'Playfair Display', serif;
@@ -211,20 +215,20 @@
   <header>
     <div class="eyebrow">Joe Calzaretta's community theatre stuff</div>
     <h1>Production photos</h1>    
-    <p>These are all Facebook albums so you probably need a Facebook account to see them.</p>
+    <p>These are mostly all Facebook albums so you probably need a Facebook account to see them.</p>
     <div class="legend">
+      <span><span class="dot mpr"></span>Mystic Players Revival</span>
       <span><span class="dot cvtg"></span>CVTG</span>
       <span><span class="dot ecct"></span>ECCT</span>
     </div>
   </header>
 
   <div id="shows"></div>
-
-  <footer>21 productions and counting</footer>
 </div>
 
 <script>
 const shows = [
+  { company:"MPR", title:"Mean Girls: The Musical", year:"2026", role:"Mr. Duvall"},
   { company:"CVTG", title:"Grumpy Old Men", year:"2026", role:"Chuck Barrels", url:"https://www.facebook.com/media/set/?set=a.36024160597175014" },
   { company:"ECCT", title:"Frozen", year:"2026", role:"King Agnarr / Ensemble", url:"https://www.facebook.com/media/set/?set=a.34979629448294806" },
   { company:"ECCT", title:"Annie", year:"2026", role:"FDR", url:"https://www.facebook.com/media/set/?set=a.34209341508656941" },
@@ -273,12 +277,15 @@ shows.forEach(show => {
       <div class="company-tag ${cls}">${show.company}</div>
       <div class="show-title">${show.title}</div>
       <div class="show-role">${show.role}</div>
-    </div>
+    </div>    
+  `;
+  if (show.url) {row.innerHTML+= `
     <a class="view-link" href="${show.url}" target="_blank" rel="noopener noreferrer">
       View photos
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
     </a>
-  `;
+    `;
+  }
   yearDiv.appendChild(row);
 });
 </script>
